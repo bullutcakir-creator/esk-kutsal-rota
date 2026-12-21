@@ -43,8 +43,10 @@ window.SITES = [
       "Fotoğraf çekmeden önce izin ve işaretlere dikkat edin.",
       "Kıyafetinizi mekâna uygun seçin."
     ],
-    // Sesli anlatım dosyası hazır olunca yolu yazın: "assets/ses/seyh-edebali.mp3"
-    ses: null,
+    // Sesli anlatım (yapay zekâ ile hazırlanmış temsilî canlandırma).
+    // Kolay yükleme için dosya js/ klasöründe; istenirse assets/ses/ altına taşınıp yol güncellenebilir.
+    ses: "js/seyh-edebali.mp3",
+    sesNot: "Ses temsilîdir, yapay zekâ kullanılarak oluşturulmuştur.",
     // 360° SANAL GEZİ
     // Her sahne bir 360° fotoğraftır (eşdikdörtgen JPG, ör. 4096x2048 veya 6000x3000).
     // Fotoğrafı assets/360/ klasörüne koyup "dosya" alanına yolunu yazın.

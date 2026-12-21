@@ -89,7 +89,7 @@
     </div></section>`;
   }
   function audio(s) {
-    if (s.ses) return `<div class="audio"><audio controls src="${esc(s.ses)}" style="width:100%"></audio></div>`;
+    if (s.ses) return `<div class="audio"><audio controls preload="metadata" src="${esc(s.ses)}" style="width:100%"></audio>${s.sesNot ? `<small>${esc(s.sesNot)}</small>` : ""}</div>`;
     return `<div class="audio"><button class="btn" id="speak">Sesli dinle</button>
       <small>Geçici tarayıcı sesi. ElevenLabs kaydı gelince data.js'te "ses" alanına eklenecek.</small></div>`;
   }
