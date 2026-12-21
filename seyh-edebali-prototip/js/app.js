@@ -113,8 +113,66 @@
     return `<ol class="tl">${list.map(k => `<li><b>${esc(k.yil)}</b>${esc(k.olay)}${k.mekan ? `<br><small>${esc(k.mekan)}</small>` : ""}</li>`).join("")}</ol>`;
   }
 
-  /* ---------- Harita ---------- */
+  /* ---------- Harita ----------
+     Gerçek Eskişehir haritası (Leaflet + CARTO Voyager / OpenStreetMap, ücretsiz, anahtarsız), Yusuf'un harita-bolumu.html
+     çalışmasından uyarlandı: işaretler, kalıcı etiketler, açılır bilgi kartı ve
+     listeden mekâna yumuşak uçuş. Leaflet yüklenemezse eski şematik harita gösterilir.
+     Koordinatlar js/data.js'teki "konum" alanından gelir. */
+  let lmap = null;
   function map() {
+    return `
+    <section class="band"><div class="wrap">
+      <h1>Rota haritası</h1>
+      <p>Mekânların Eskişehir'deki yeri. Bir işarete ya da listedeki mekâna dokunun. Konumlar taslaktır.</p>
+      <div class="map-layout">
+        <div class="mapwrap"><div id="realmap" class="realmap" role="region" aria-label="Eskişehir haritası"></div></div>
+        <div class="placelist" id="placelist">${S.map(s => `<button class="place" data-place="${s.id}"><b>${esc(s.ad)}</b><small>${s.durum === "acik" ? "Ziyarete açık" : s.sahneler.length ? "360° gezi hazır" : "Yakında"}</small></button>`).join("")}</div>
+      </div>
+    </div></section>`;
+  }
+  function mountMap() {
+    const el = document.getElementById("realmap");
+    if (!el) return;
+    let fly = null;
+    document.getElementById("placelist").addEventListener("click", e => {
+      const b = e.target.closest("[data-place]"); if (!b || !fly) return;
+      fly(S.find(x => x.id === b.dataset.place));
+      document.querySelectorAll(".place").forEach(x => x.classList.toggle("on", x === b));
+    });
+    fly = leaflet(el);
+  }
+  function leaflet(el) {
+    if (!window.L) { el.outerHTML = schematic(); return null; }
+    const osm = s => `https://www.openstreetmap.org/?mlat=${s.konum.lat}&mlon=${s.konum.lng}#map=17/${s.konum.lat}/${s.konum.lng}`;
+    // Yakınlaştırma küçük adımlarla ve yavaş ilerler.
+    lmap = L.map(el, { scrollWheelZoom: false, zoomControl: true, zoomSnap: 0.25, zoomDelta: 0.5 });
+    // Ücretsiz, anahtarsız harita: CARTO "Voyager" (OpenStreetMap verisi, Google Maps'e benzer görünüm).
+    // CARTO yanıt vermezse doğrudan OpenStreetMap karolarına geçilir.
+    const attr = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar &copy; <a href="https://carto.com/attributions">CARTO</a>';
+    let errs = 0;
+    const carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 20, attribution: attr }).addTo(lmap);
+    carto.on("tileerror", () => {
+      if (++errs !== 6) return;
+      lmap.removeLayer(carto);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar' }).addTo(lmap);
+    });
+    const markers = {}, pts = [];
+    S.forEach(s => {
+      const on = s.durum === "acik", c = s.konum;
+      const icon = L.divIcon({ className: "", html: `<div class="mpin ${on ? "" : "off"}"><span></span></div>`,
+        iconSize: on ? [34, 34] : [28, 28], iconAnchor: on ? [17, 34] : [14, 28], popupAnchor: [0, -30] });
+      const go = on ? `<a class="btn main" href="#${s.id}">Mekâna git</a>` : s.sahneler.length ? `<a class="btn main" href="#gezi" data-tour="${s.id}">360° gez</a>` : "";
+      markers[s.id] = L.marker([c.lat, c.lng], { icon, title: s.ad, alt: s.ad }).addTo(lmap)
+        .bindPopup(`<h3>${esc(s.ad)}</h3><p>${esc(s.ozet)}</p><div class="row">${go}<a class="btn" target="_blank" rel="noopener" href="${osm(s)}">Yol tarifi</a></div>`, { maxWidth: 280 })
+        .bindTooltip(s.kisaAd, { permanent: true, direction: "right", offset: [14, -16], className: "mlabel" });
+      pts.push([c.lat, c.lng]);
+    });
+    lmap.fitBounds(pts, { padding: [60, 60], maxZoom: 14 });
+    // Listeden mekâna yumuşakça uçar.
+    return s => { lmap.flyTo([s.konum.lat, s.konum.lng], 16, { duration: 1.8, easeLinearity: 0.15 }); markers[s.id].openPopup(); };
+  }
+  // Yedek: Leaflet yüklenemezse çizilen şematik harita
+  function schematic() {
     const pts = S.map(s => s.konum);
     const lats = pts.map(p => p.lat), lngs = pts.map(p => p.lng);
     const pad = 0.012;
@@ -129,17 +187,11 @@
         <circle cx="${px}" cy="${py}" r="${on ? 14 : 10}" fill="${on ? "var(--red)" : "var(--soft)"}" stroke="#fff" stroke-width="3"/>
         <text x="${px + 20}" y="${py + 5}">${esc(s.kisaAd)}${on ? "" : " (yakında)"}</text></g>`;
     }).join("");
-    return `
-    <section class="band"><div class="wrap">
-      <h1>Rota haritası</h1>
-      <p>Mekânların şehirdeki yeri. Kırmızı noktalar açık mekânlar; dokununca sayfasına gidersiniz. Konumlar taslaktır.</p>
-      <div class="map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Şematik Eskişehir haritası">
+    return `<div class="map"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Şematik Eskişehir haritası">
         <path d="M0 ${H * .55} C ${W * .25} ${H * .45}, ${W * .45} ${H * .62}, ${W * .7} ${H * .5} S ${W} ${H * .48}, ${W} ${H * .46}" fill="none" stroke="var(--tile)" stroke-width="14" opacity=".45"/>
         <text x="${W * .05}" y="${H * .5}" fill="var(--tile)" style="font:600 16px Lexend">Porsuk Çayı (şematik)</text>
         ${pins}
-      </svg></div>
-      <p style="margin-top:14px">Yayındaki sürümde bu şema gerçek bir haritayla (ör. Leaflet + OpenStreetMap) değiştirilebilir.</p>
-    </div></section>`;
+      </svg></div>`;
   }
 
   /* ---------- Kronoloji ---------- */
@@ -278,6 +330,7 @@
   /* ---------- Yönlendirme ---------- */
   function render() {
     if (viewer) { try { viewer.destroy(); } catch {} viewer = null; }
+    if (lmap) { lmap.remove(); lmap = null; }
     if (preview) { try { preview.destroy(); } catch {} preview = null; }
     if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
     try { speechSynthesis.cancel(); } catch {}
@@ -285,7 +338,7 @@
     const s = open.find(x => x.id === h);
     app.innerHTML = s ? site(s) : h === "gezi" ? tour() : h === "harita" ? map() : h === "kronoloji" ? chrono() : h === "sertifika" ? cert() : home();
     document.querySelectorAll(".bar nav a").forEach(a => a.getAttribute("href") === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-    if (s) mountPano(s); else if (h === "gezi") mountPano(S.find(x => x.id === tourPick) || S.find(x => x.sahneler.length)); else if (h === "ana" || !h) mountPano(open[0]);
+    if (s) mountPano(s); else if (h === "gezi") mountPano(S.find(x => x.id === tourPick) || S.find(x => x.sahneler.length)); else if (h === "ana" || !h) mountPano(open[0]); else if (h === "harita") mountMap();
     window.scrollTo(0, 0);
   }
 
