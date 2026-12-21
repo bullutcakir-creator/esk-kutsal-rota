@@ -1,0 +1,31 @@
+/*
+  Etkileşim animasyonları (yalnız görünüm; tuşların işlevi değişmez).
+  - .hero .btn.main .fx-txt  : mıknatıs etkisi, yalnız yazıda (js/fx.js)
+  - .hero .btn[href=#harita] : üzerine gelince alttan yukarı dolan arka plan
+  - .bar nav a               : fareye en yakın tuşa kayan alt çizgi
+*/
+
+/* Mıknatıs: konumu js/fx.js --mx/--my ile verir */
+.fx-txt{display:inline-block}
+.fx-mag{transform:translate(var(--mx,0px),var(--my,0px));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fx-mag.fx-live{transition:transform .08s linear}
+
+/* Haritayı gör: alttan yukarı dolma */
+.hero .btn[href="#harita"]{
+  background-image:linear-gradient(#fff,#fff);
+  background-repeat:no-repeat;background-position:bottom;background-size:100% 0%;
+  transition:background-size .35s cubic-bezier(.2,.8,.2,1),color .25s,border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.hero .btn[href="#harita"]:hover,.hero .btn[href="#harita"]:focus-visible{background-size:100% 100%;color:var(--tile);border-color:#fff}
+
+/* Menü: kayan alt çizgi */
+.bar nav{position:relative}
+.bar nav .fx-ink{position:absolute;left:0;top:0;height:2px;width:0;border-radius:2px;background:currentColor;opacity:0;pointer-events:none;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.bar nav .fx-ink.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .fx-txt{display:inline-block}
+.fx-mag{transform:none!important}
+  .bar nav .fx-ink,.hero .btn[href="#harita"]{transition:none}
+}

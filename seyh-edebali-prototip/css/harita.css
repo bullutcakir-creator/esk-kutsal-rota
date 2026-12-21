@@ -1,0 +1,30 @@
+/* Gerçek harita (Leaflet) — mavi temaya uyarlandı; yapı Yusuf'un harita-bolumu.html dosyasından. */
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:24px}
+@media(max-width:900px){.map-layout{grid-template-columns:minmax(0,1fr)}}
+.realmap{width:100%;height:min(70vh,600px);border-radius:16px;border:1px solid var(--line);background:var(--pale);z-index:0}
+.leaflet-container{font:15px "Noto Sans",system-ui,sans-serif}
+.leaflet-popup-content-wrapper{border-radius:14px}
+.leaflet-popup-content{margin:16px 18px}
+.leaflet-popup-content h3{font:600 18px Lexend,sans-serif;margin:0 0 4px}
+.leaflet-popup-content p{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.leaflet-popup-content .btn{min-height:36px;padding:6px 14px;font-size:14px;border-width:1.5px}
+.leaflet-popup-content .btn.main{color:#fff}
+.leaflet-control-attribution a{color:var(--tile)}
+.mpin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--tile);border:3px solid #fff;box-shadow:0 8px 16px -6px rgb(0 0 0/.5)}
+.mpin span{width:10px;height:10px;border-radius:50%;background:#fff}
+.mpin.off{background:var(--soft);width:28px;height:28px}
+.mpin.off span{width:8px;height:8px}
+.leaflet-tooltip.mlabel{background:#fff;color:#10292c;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 14px -8px rgb(0 0 0/.4);font:600 13px Lexend,sans-serif;padding:3px 8px}
+.leaflet-tooltip.mlabel::before{display:none}
+.placelist{display:grid;gap:10px;align-content:start}
+.place{display:block;width:100%;min-height:44px;text-align:start;padding:14px 16px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:15px "Noto Sans",sans-serif;cursor:pointer;border-radius:12px;transition:border-color .2s,background .2s}
+.place:hover,.place.on{border-color:var(--tile);background:var(--pale)}
+.place:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.place b{display:block;font:600 17px Lexend,sans-serif}
+.place small{color:var(--soft)}
+
+/* Çok hafif sarı filtre: haritanın üstünde, tıklamaları engellemeyen ince bir katman */
+.mapwrap{position:relative;border-radius:16px;overflow:hidden}
+.mapwrap::after{content:"";position:absolute;inset:0;z-index:500;pointer-events:none;border-radius:inherit;background:rgb(255 213 79/.10);mix-blend-mode:multiply}
+.mapwrap .realmap{border-radius:16px}
+.realmap .leaflet-tile-pane{filter:sepia(.08) saturate(.9)}
