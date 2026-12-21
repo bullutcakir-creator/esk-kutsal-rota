@@ -114,7 +114,7 @@
   }
 
   /* ---------- Harita ----------
-     Gerçek Eskişehir haritası (Leaflet + CARTO Voyager / OpenStreetMap, ücretsiz, anahtarsız), Yusuf'un harita-bolumu.html
+     Gerçek Eskişehir haritası (Leaflet + OpenStreetMap, ücretsiz, anahtarsız), Yusuf'un harita-bolumu.html
      çalışmasından uyarlandı: işaretler, kalıcı etiketler, açılır bilgi kartı ve
      listeden mekâna yumuşak uçuş. Leaflet yüklenemezse eski şematik harita gösterilir.
      Koordinatlar js/data.js'teki "konum" alanından gelir. */
@@ -146,16 +146,12 @@
     const osm = s => `https://www.openstreetmap.org/?mlat=${s.konum.lat}&mlon=${s.konum.lng}#map=17/${s.konum.lat}/${s.konum.lng}`;
     // Yakınlaştırma küçük adımlarla ve yavaş ilerler.
     lmap = L.map(el, { scrollWheelZoom: false, zoomControl: true, zoomSnap: 0.25, zoomDelta: 0.5 });
-    // Ücretsiz, anahtarsız harita: CARTO "Voyager" (OpenStreetMap verisi, Google Maps'e benzer görünüm).
-    // CARTO yanıt vermezse doğrudan OpenStreetMap karolarına geçilir.
-    const attr = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar &copy; <a href="https://carto.com/attributions">CARTO</a>';
-    let errs = 0;
-    const carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 20, attribution: attr }).addTo(lmap);
-    carto.on("tileerror", () => {
-      if (++errs !== 6) return;
-      lmap.removeLayer(carto);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar' }).addTo(lmap);
-    });
+    // Ücretsiz, anahtarsız harita: OpenStreetMap karoları (atıf satırı zorunlu).
+    // Not: CARTO karoları artık API anahtarı istediği için kullanılmıyor.
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar'
+    }).addTo(lmap);
     const markers = {}, pts = [];
     S.forEach(s => {
       const on = s.durum === "acik", c = s.konum;
