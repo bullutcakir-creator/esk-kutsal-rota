@@ -1,100 +1,245 @@
+/* Eskişehir Kutsal Mekân Rotası — İznik teması: turkuaz, kırmızı, beyaz; sade yapı, eski baskı havası */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0b1d1f);
+  --bg:light-dark(#fbf6e9,#0b1d1f);
   --ink:light-dark(#10292c,#e8f3f2);
-  --soft:light-dark(#4a6366,#a9c2c3);
+  --soft:light-dark(#3b4f52,#a9c2c3);
   --tile:light-dark(#127c80,#0f5f63);   /* İznik turkuazı: ana renk */
+  --tile-light:light-dark(#1d9196,#17757a); /* girişteki hafif ışık */
   --tile-ink:#ffffff;
-  --pale:light-dark(#e6f3f2,#132c2f);   /* destek */
+  --head:light-dark(#0f6b6f,#86d0cd);   /* açık zemindeki başlıklar */
+  --pale:light-dark(#eadfc3,#132c2f);   /* destek */
+  --paper:light-dark(#f7efdc,#10272a);  /* kart kâğıdı */
   --red:light-dark(#c8372d,#ff6b5e);    /* İznik kırmızısı: vurgu */
-  --line:light-dark(#cfe2e1,#24413f);
+  --red-ink:light-dark(#ffffff,#2a0806);
+  --line:light-dark(#d2bc8e,#24413f);
+  --rule:light-dark(#b08d57,#2f6a6b);   /* çift baskı çizgileri */
+  --sari:light-dark(#e6cb8f,#3b3723);   /* renkli bantların sayfaya geçerken kaydığı sarı */
+  --edge:light-dark(rgb(112 66 20/.20),rgb(0 0 0/.28)); /* kâğıdın koyulaşan kenarı */
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  /* Kâğıt dokusu: ilki açık zeminler, ikincisi turkuaz bantlar için */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 .1 0 0 0 0 .12 0 0 0 .26 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .36 0 0 0 0 .38 0 0 0 .26 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Lexend,"Noto Sans",sans-serif;line-height:1.1;margin:0 0 .5em}
-h1{font-size:clamp(32px,5vw,52px);font-weight:600}
-h2{font-size:clamp(24px,3.2vw,34px);font-weight:600}
-h3{font-size:19px;font-weight:600}
-p{margin:0 0 1em;max-width:68ch}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-html{scroll-padding-top:72px}
+html{background:var(--bg);scroll-padding-top:88px}
+body{margin:0;position:relative;isolation:isolate;color:var(--ink);font:21px/1.7 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* Arka planda soluk Eskişehir haritası (OpenStreetMap verisi), eski kâğıt sarısı; üstündeki fildişi perde haritayı soldurur */
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(rgb(243 233 210/.8),rgb(243 233 210/.8)),url("../assets/harita/eskisehir-harita.jpg") center/cover no-repeat}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body::after{background:url("../assets/harita/eskisehir-harita.jpg") center/cover no-repeat;opacity:.16;filter:invert(1) grayscale(1) contrast(1.3) sepia(1)}}
+/* Sayfanın kâğıt dokusu ve hafif koyulaşan köşeleri */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.9;mix-blend-mode:multiply;
+  background:var(--grain),radial-gradient(ellipse at center,transparent 50%,var(--edge) 100%)}
+h1,h2,h3{font-weight:600;line-height:1.12;margin:0 0 .5em}
+h1{font-size:clamp(43px,6.2vw,69px);text-wrap:balance}
+h2{font-size:clamp(35px,4.6vw,52px)}
+h3{font-size:27px}
+.band:not(.tile) :is(h1,h2){color:var(--head)}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+main{min-height:calc(100vh - 200px)}
+.wrap{max-width:1760px;margin:0 auto;padding:0 clamp(16px,2.6vw,48px)}
+
+/* Küçük üst başlık ve ortalı bölüm başlığı */
+.eyebrow{display:inline-block;font:italic 600 19px/1.3 var(--font);color:var(--head);margin-bottom:12px}
+.band.tile .eyebrow{color:#effcfb}
+.center{text-align:center}
+.center p{margin-inline:auto}
+.center :is(h1,h2)::after{content:"";display:block;width:90px;margin:14px auto 0;border-top:3px double var(--rule)}
 
 /* Üst çubuk */
 .bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--tile);color:var(--tile-ink)}
-.logo{font:600 18px Lexend,sans-serif;text-decoration:none}
-.bar nav{display:flex;flex-wrap:wrap;gap:4px}
-.bar nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px}
-.bar nav a[aria-current=page],.bar nav a:hover{background:rgb(255 255 255/.16)}
+.logo{font:600 31px Lexend,sans-serif;text-decoration:none}
+.bar nav{display:flex;flex-wrap:wrap;gap:12px}
+/* Menü bağlantıları düğme gibi görünür: çerçeve, hafif dolgu, gölge; üstüne gelince yükselir, basınca iner */
+.bar nav a{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border:1px solid rgb(255 255 255/.55);border-radius:8px;background:rgb(255 255 255/.12);box-shadow:0 2px 5px rgb(0 0 0/.22);text-decoration:none;font-size:22px;transition:transform .22s cubic-bezier(.25,1.6,.45,1),background-color .2s,box-shadow .2s,color .2s}
+@media(hover:hover){.bar nav a:hover{transform:translateY(-3px);box-shadow:0 8px 14px rgb(0 0 0/.28)}.bar nav a:not([aria-current=page]):hover{background:rgb(255 255 255/.2);border-color:#fff}}
+.bar nav a:active{transform:translateY(1px) scale(.97);box-shadow:0 1px 2px rgb(0 0 0/.3)}
+.bar nav a[aria-current=page]{background:#fff;border-color:#fff;color:var(--tile)}
+.bar nav a:focus-visible{outline-color:#fff}
+
+@media(max-width:600px){.logo{font-size:28px}.bar nav{gap:8px}.bar nav a{min-height:44px;padding:6px 12px;font-size:18px}}
 
 /* Bantlar */
-.band{padding:48px 0}
-.band.tile{background:var(--tile);color:var(--tile-ink)}
-.band.pale{background:var(--pale)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
-.hero p{font-size:18px}
-@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+.band{padding:72px 0}
+/* Renkli bant: altta renk (::before), üstünde sayfanınkiyle aynı hizada Eskişehir haritası (::after).
+   Renk alta doğru önce sarıya kayar, sonra sayfaya karışır; yollar kesilmeden devam eder. */
+.band.tile{--tasma:68px;--bitis:210px;--isik:transparent;position:relative;isolation:isolate;color:var(--tile-ink);padding-bottom:190px}
+.band.tile::before,.band.tile::after{content:"";position:absolute;inset:0 0 calc(-1*var(--tasma));z-index:-1;pointer-events:none}
+.band.tile::before{
+  background:var(--grain-dark),radial-gradient(ellipse 70% 90% at 22% 35%,var(--isik) 0%,transparent 70%),
+    linear-gradient(to bottom,var(--tile) calc(100% - var(--bitis)),color-mix(in oklab,var(--tile) 50%,var(--sari)) calc(100% - var(--bitis)*.58),var(--sari) calc(100% - var(--bitis)*.2));
+  mask-image:linear-gradient(to bottom,#000 calc(100% - var(--bitis)*.5),transparent)}
+.band.tile::after{background:url("../assets/harita/eskisehir-harita.jpg") center/cover no-repeat fixed;mix-blend-mode:multiply;opacity:.5;
+  mask-image:linear-gradient(to bottom,#000 calc(100% - var(--bitis)*.8),transparent)}
+.band.tile + .band{border-top:0}
+.band.pale{background:var(--grain),color-mix(in srgb,var(--pale) 80%,transparent);border-block:3px double var(--rule)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+/* Giriş bölümü: bol boşluk, hafif ışıklı turkuaz zemin */
+.band.giris{--isik:var(--tile-light);padding:120px 0 210px}
+.giris .eyebrow{margin-bottom:22px}
+.giris h1{font-size:clamp(44px,5.4vw,78px);line-height:1.08;margin-bottom:.45em}
+.giris .hero p{font-size:25px;line-height:1.75;max-width:42ch}
+.giris .row{margin-top:36px;gap:16px}
+.giris .hero .ilerleme{margin:30px 0 0;font-size:20px;color:#effcfb}
+.giris .pano{height:min(58vh,520px);box-shadow:0 30px 60px -30px rgb(0 0 0/.6)}
+@media(max-width:860px){
+  .band{padding:52px 0}
+  .hero{grid-template-columns:minmax(0,1fr);gap:44px}
+  .band.tile{--tasma:48px;--bitis:170px;padding-bottom:150px}
+  .band.giris{padding:64px 0 160px}
+}
 
 /* Butonlar */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:10px;border:2px solid currentColor;background:transparent;color:inherit;font:600 16px "Noto Sans",sans-serif;text-decoration:none;cursor:pointer}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}
-.btn:focus-visible,.bar a:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 24px;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit;font:600 20px var(--font);text-decoration:none;cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.btn:not(.main):not([aria-pressed=true]):hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn[aria-pressed=true]{background:#fff;color:#127c80;border-color:#fff}
+:is(.btn,.bar a,input,select,.opt,.place):focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band.tile :is(.btn,select):focus-visible{outline-color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 
-/* Mekân kartları */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
-.card{display:block;padding:20px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
-.card.off{opacity:.6}
-.card small{display:block;color:var(--soft);margin-bottom:6px}
-.stamp{display:inline-block;margin-top:10px;padding:2px 10px;border-radius:99px;font-size:13px;background:var(--red);color:#fff}
-.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;border:1px solid currentColor;opacity:.85}
+/* Manyetik buton yazıları: yazı imlece doğru kayar, bırakınca yaylanarak döner */
+.btn-yazi{display:inline-block;transition:transform .45s cubic-bezier(.25,1.6,.45,1)}
+.btn-yazi.mag-on{transition:transform .15s ease-out}
 
-/* 360 */
-.pano{width:100%;height:min(62vh,560px);border-radius:16px;overflow:hidden;background:#0a2224}
+/* Kâğıt yüzeyler: kartlar, yan bilgi, sorular, ses kutusu */
+.card,aside,.q,.audio,.place{background:var(--grain),var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:inset 0 0 30px var(--edge),0 10px 22px -18px rgb(62 44 35/.55)}
+
+/* Mekân kartları */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:22px;margin-top:36px}
+.card{display:flex;flex-direction:column;padding:24px;color:var(--ink);text-decoration:none}
+a.card[href]:hover{border-color:var(--head)}
+.card.off{opacity:.6}
+.card small{display:block;color:var(--soft);font-size:19px;margin-bottom:6px}
+.card p{color:var(--soft);font-size:21px;flex:1}
+.stamp,.tag{display:inline-block;align-self:flex-start;padding:4px 12px;border-radius:99px;font-size:18px;border:1px solid currentColor}
+.stamp{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.tag{color:var(--head)}
+
+/* 360: fotoğraflarda hafif eski baskı tonu */
+.pano{width:100%;height:min(62vh,580px);border-radius:8px;overflow:hidden;background:#0a2224;border:1px solid var(--rule);filter:sepia(.22) saturate(.85) contrast(.97)}
 .pnlm-hotspot-base.pnlm-info{background-color:var(--red)}
+.pnlm-panorama-info,.pnlm-title-box{font-family:var(--font)!important}
 
 /* Mekân sayfası */
-.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
-@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
-blockquote{margin:24px 0;padding:20px 24px;border-radius:14px;background:var(--tile);color:var(--tile-ink);font:600 clamp(20px,2.6vw,28px)/1.25 Lexend,sans-serif}
-blockquote small{display:block;margin-top:8px;font:14px "Noto Sans",sans-serif;opacity:.85}
-.adab{padding-left:1.2em}
-.adab li{margin-bottom:6px}
-.audio{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;border-radius:12px;background:var(--pale);margin:16px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:36px}}
+aside{padding:24px;align-self:start}
+aside .yer{margin-top:22px}
+blockquote{margin:28px 0;padding:6px 0 6px 22px;color:var(--head);border-left:3px solid var(--red);font:italic 600 clamp(29px,3.8vw,40px)/1.3 var(--font)}
+blockquote small{display:block;margin-top:8px;font:19px var(--font);color:var(--soft)}
+.adab{padding-left:0;list-style:none}
+.adab li{position:relative;padding-left:22px;margin-bottom:8px}
+.adab li::before{content:"•";position:absolute;left:4px;color:var(--red)}
+.audio{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;margin:18px 0 26px}
+.audio{color:var(--ink)}
 .audio small{color:var(--soft)}
+.audio audio{flex:1 1 260px;width:100%;height:48px}
 
 /* Sorular */
-.quiz{display:grid;gap:20px}
-.q{padding:20px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
-.opts{display:grid;gap:8px;margin-top:10px}
-.opt{min-height:44px;text-align:start;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--pale);color:var(--ink);font:16px "Noto Sans",sans-serif;cursor:pointer}
+.quiz{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin-top:28px}
+.q{padding:22px}
+.q b{font-size:25px;font-weight:600;line-height:1.4}
+.opts{display:grid;gap:8px;margin-top:14px}
+.opt{min-height:46px;text-align:start;padding:10px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:21px var(--font);cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--head)}
 .opt.ok{background:var(--tile);color:#fff;border-color:var(--tile)}
 .opt.no{border-color:var(--red);color:var(--red)}
-.note{margin-top:10px;color:var(--soft)}
+.note{margin-top:12px;color:var(--soft)}
+.q :is(b,.note):focus{outline:none}
+.baska{margin-top:14px}
 
-/* Harita */
-.map{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--pale)}
-.map svg{width:100%;height:100%;display:block}
-.pin{cursor:pointer}
-.pin text{font:600 14px Lexend,sans-serif;fill:var(--ink)}
-
+/* Harita (Leaflet): sepya karolar, işaretler, yan liste */
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;margin-top:36px}
+@media(max-width:960px){.map-layout{grid-template-columns:minmax(0,1fr)}}
+.realmap{isolation:isolate;width:100%;height:min(72vh,680px);border-radius:8px;border:1px solid var(--rule);background:var(--pale)}
+.realmap .leaflet-tile-pane{filter:sepia(.75) saturate(.7) contrast(.92) brightness(1.03)}
+.leaflet-container{font:17px/1.5 var(--font)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--paper);color:var(--ink);box-shadow:0 14px 34px -14px rgb(0 0 0/.55)}
+.leaflet-popup-content-wrapper{border-radius:8px}
+.leaflet-popup-content{margin:20px;font-size:17px;line-height:1.5}
+.leaflet-popup-content h3{font-size:22px;margin:0 20px 6px 0}
+.leaflet-popup-content p{margin:0 0 14px;color:var(--soft)}
+.leaflet-popup-content .row{gap:8px}
+.leaflet-popup-content .btn{min-height:44px;padding:8px 14px;font-size:16px}
+.leaflet-container a.btn{color:inherit}
+.leaflet-container a.btn.main{color:var(--red-ink)}
+.leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;font-size:22px;line-height:36px;color:var(--soft)}
+.leaflet-container .leaflet-control-attribution{background:var(--paper);color:var(--soft);font-size:12px}
+.leaflet-container .leaflet-control-attribution a{color:var(--head)}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{width:40px;height:40px;line-height:40px;background:var(--paper);color:var(--head);border-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a.leaflet-disabled{background:var(--pale);color:var(--head)}
+.leaflet-tooltip.mlabel{background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:4px;box-shadow:0 6px 14px -8px rgb(0 0 0/.5);font:600 16px var(--font);padding:4px 9px}
+.leaflet-tooltip.mlabel::before{display:none}
+.mpin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#c8372d;border:2px solid #fff;box-shadow:0 8px 16px -6px rgb(0 0 0/.5)}
+.mpin span{transform:rotate(45deg);color:#fff;font-size:13px}
+.mpin.off{width:28px;height:28px;background:#127c80}
+.placelist{display:grid;gap:14px;align-content:start}
+.place{display:block;width:100%;text-align:start;padding:18px 20px;color:var(--ink);font:18px/1.5 var(--font);cursor:pointer}
+.place:hover{border-color:var(--head)}
+.place.on{border-color:var(--head);outline:1px solid var(--head)}
+.place b{display:block;font-size:21px;font-weight:600}
+.place small{font-size:17px;color:var(--soft)}
 /* Kronoloji */
-.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--tile)}
-.tl li{position:relative;padding:0 0 22px 24px}
-.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--red)}
-.tl b{font-family:Lexend,sans-serif;display:block}
-.tl small{color:var(--soft)}
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule)}
+.tl li{position:relative;padding:0 0 26px 30px}
+.tl li::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--red)}
+.tl b{font-size:27px;font-weight:600;display:block;color:var(--head)}
+.tl small{color:var(--soft);font-style:italic}
 
 /* Sertifika */
-.form{display:grid;gap:10px;max-width:420px}
-input[type=text]{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Noto Sans",sans-serif}
-.cert{width:100%;max-width:900px;border-radius:12px;box-shadow:0 6px 30px rgb(0 0 0/.15);margin-top:20px}
-.draft{display:inline-block;padding:2px 10px;border-radius:6px;background:#fff3c4;color:#5a4500;font-size:13px}
+.form{display:grid;gap:10px;max-width:440px}
+label{font-weight:600}
+input[type=text],select{min-height:46px;padding:10px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:21px var(--font)}
+input[type=file]{max-width:100%;min-height:44px;font:21px var(--font)}
+.cert{width:100%;max-width:900px;border-radius:8px;border:1px solid var(--line);margin-top:24px}
+.draft{display:inline-block;padding:2px 10px;border-radius:6px;background:#fff3c4;color:#5a4500;font-size:18px}
 
-.foot{padding:24px 0;background:var(--pale);color:var(--soft);font-size:14px}
+.foot{padding:28px 0;text-align:center;background:var(--grain),var(--pale);color:var(--soft);font-size:19px;border-top:3px double var(--rule)}
+.foot p{margin:0 auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-select{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Noto Sans",sans-serif}
-.btn[aria-pressed=true]{background:#fff;color:var(--tile);border-color:#fff}
-input[type=file]{font:16px "Noto Sans",sans-serif;min-height:44px}
+
+/* Fon müziği düğmesi */
+.fon{position:fixed;right:18px;bottom:18px;z-index:11;display:grid;place-items:center;width:54px;height:54px;padding:0;border:2px solid #fff;border-radius:50%;background:#127c80;color:#fff;cursor:pointer;box-shadow:0 6px 16px -6px rgb(0 0 0/.5)}
+.fon:hover{background:#0f6b6f}
+.fon:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.fon.acik .cizik{display:none}
+.fon:not(.acik){background:#4a6366}
+@media print{.fon{display:none}}
+
+/* Türbelerin tarihine göre renkler (gerekçeler README'de). Üst çubuk ve anasayfa turkuaz kalır. */
+[data-mekan]{--ust:#e6ddc8}
+[data-mekan=seyh-edebali]{--renk:#7a1f2b;--renk-acik:#942f3b;--head:light-dark(#7a1f2b,#f0a9a5);--ust:#f3d9b0}
+[data-mekan=arap-baba]{--renk:#1f3f7a;--renk-acik:#2f5597;--head:light-dark(#1f3f7a,#a9c3f0);--ust:#cfdcf5}
+[data-mekan=tezveren-dede]{--renk:#1d5c3a;--renk-acik:#2b7a50;--head:light-dark(#1d5c3a,#9ed8b4);--ust:#d2ecd9}
+[data-mekan=hasan-baba]{--renk:#6b4a2b;--renk-acik:#84603c;--head:light-dark(#6b4a2b,#e3c39c);--ust:#f0dfc6}
+#app[data-mekan]{--tile:var(--renk);--tile-light:var(--renk-acik);--pale:light-dark(color-mix(in srgb,var(--renk) 13%,#eadfc3),color-mix(in srgb,var(--renk) 34%,#132c2f))}
+#app[data-mekan] .band.tile .eyebrow{color:var(--ust)}
+#app[data-mekan] .btn[aria-pressed=true]{color:var(--renk)}
+/* Kartlar ve harita listesi: üst kenarda türbenin rengi, zeminde hafif izi */
+:is(.card,.place)[data-mekan]{border-top:7px solid var(--renk-acik);
+  background:var(--grain),color-mix(in srgb,var(--renk-acik) 11%,var(--paper))}
+
+/* Metnin dayandığı kaynak */
+.kaynak{margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);color:var(--soft);font-size:18px}
+
+/* Sesli anlatım oynatıcısı: tarayıcının beyaz zemini yerine türbenin açık tonu */
+.audio audio::-webkit-media-controls-enclosure{background:var(--pale);border:1px solid var(--rule)}
+.audio audio::-webkit-media-controls-panel{background:transparent}
+
+/* EOSB logosu: turkuazda okunsun diye beyaz zeminde */
+.logo{display:inline-flex;align-items:center;gap:12px}
+.logo img{flex:none;width:56px;height:56px;border-radius:10px;background:#fff;box-shadow:0 2px 5px rgb(0 0 0/.22)}
+@media(max-width:600px){.logo{gap:9px}.logo img{width:44px;height:44px}}
+
+/* Sayfanın renginin nedeni */
+.renk-not{margin-top:28px;padding:20px 22px;background:var(--grain),var(--paper);color:var(--ink);border:1px solid var(--line);border-left:7px solid var(--renk-acik);border-radius:8px;box-shadow:inset 0 0 30px var(--edge)}
+.renk-not h3{display:flex;align-items:center;gap:12px;margin-bottom:.4em;color:var(--head)}
+.renk-ornek{flex:none;width:26px;height:26px;border-radius:50%;background:var(--renk);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--rule)}
+.renk-not p{margin-bottom:.5em}
+.renk-not small{color:var(--soft);font-size:18px}
