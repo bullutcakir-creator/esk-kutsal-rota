@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eskişehir Kutsal Mekân Rotası</title>
+<meta name="claude:search" content="Eskişehir'deki kutsal mekânları tanıtan bir web uygulaması prototipi. Ziyaretçi Şeyh Edebali Türbesi'ni 360 derece görüntüde gezer, anlatıyı okur veya dinler, haritada ve kronolojide yerini görür, kısa soruları yanıtlayıp adına sertifika alır. Turkuaz ve beyaz çini renklerinde, sanal müze rehberi benzeri bir arayüz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&family=Noto+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="css/style.css?v=20261223c">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="#ana"><img src="assets/logo/eosb.png" width="56" height="56" alt="EOSB"><span>Kutsal Mekân Rotası</span></a>
+  <nav>
+    <a href="#ana">Rota</a>
+    <a href="#gezi">Sanal gezi</a>
+    <a href="#harita">Harita</a>
+    <a href="#kronoloji">Kronoloji</a>
+    <a href="#sertifika">Sertifika</a>
+  </nav>
+</header>
+
+<main id="app"><p class="wrap">Yükleniyor…</p></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Prototip. Metinler, tarihler ve konumlar taslaktır; kaynak metin geldiğinde güncellenecek.</p>
+    <p>Arka plan haritası: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıda bulunanlar (ODbL), Overture Maps verisi.</p>
+    <p>Fon müziği: Erik Satie, Gymnopédie No. 1. Piyano sesleri: <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano</a>, Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>).</p>
+  </div>
+</footer>
+
+<button class="fon" id="fon" type="button" aria-label="Fon müziğini aç" title="Fon müziğini aç">
+  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="cizik" d="M3 3l18 18"/></svg>
+</button>
+
+<script src="js/data.js?v=20261223c"></script>
+<script src="js/sesler.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/harita-stil.js"></script>
+<script src="js/app.js?v=20261223c"></script>
+</body>
+</html>
